@@ -5,6 +5,7 @@ testable functions. When `GEMINI_API_KEY` is not set or equals a placeholder,
 functions fall back to a deterministic offline policy so unit and integration
 tests never make live network calls unless explicitly configured.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -16,7 +17,6 @@ DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
 DEFAULT_EMBEDDING_MODEL = "text-embedding-004"
 DEFAULT_EMBEDDING_DIM = 8
 
-_PDF_PAGE_PATTERN = re.compile(rb"/Type\s*/Page\b(?![sS])")
 _INJECTION_TAG_PATTERN = re.compile(r"</?\s*untrusted_context\s*>", flags=re.IGNORECASE)
 
 
@@ -27,30 +27,11 @@ def sanitize_untrusted_text(text: str) -> str:
 
 
 def split_visual_chunks(payload: bytes, mime_type: str = "image/png") -> list[bytes]:
-    """Split a visual payload into per-page byte chunks (pure helper).
+    """Split or render a visual payload into per-page byte chunks."""
+    from app.services import visual_store
 
-    For PDF payloads (`application/pdf` or `%PDF-` header) containing multiple
-    `/Type /Page` objects, returns one deterministic byte slice per page so each
-    page is captioned, embedded, and indexed independently. Single-page PDFs and
-    raster/SVG images return `[payload]`.
-    """
-    if not payload:
-        raise ValueError("payload must not be empty")
-
-    is_pdf = mime_type == "application/pdf" or payload.startswith(b"%PDF-")
-    if not is_pdf:
-        return [payload]
-
-    matches = list(_PDF_PAGE_PATTERN.finditer(payload))
-    if len(matches) <= 1:
-        return [payload]
-
-    chunks: list[bytes] = []
-    for idx, match in enumerate(matches):
-        start = match.start()
-        end = matches[idx + 1].start() if idx + 1 < len(matches) else len(payload)
-        chunks.append(b"%PDF-page-" + str(idx + 1).encode("ascii") + b":" + payload[start:end])
-    return chunks
+    pages = visual_store.render_visual_pages(payload, mime_type=mime_type)
+    return [chunk_bytes for chunk_bytes, _ in pages]
 
 
 def _get_live_api_key() -> str | None:
