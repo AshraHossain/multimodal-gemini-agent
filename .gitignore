@@ -6,3 +6,6 @@ __pycache__/
 .coverage
 htmlcov/
 .ruff_cache/
+.superpowers/
+.visual_cache/
+.DS_Store

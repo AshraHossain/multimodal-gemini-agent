@@ -4,6 +4,7 @@ All unit and integration tests run offline using deterministic policies/fakes so
 no live Gemini API key or MongoDB Atlas cluster is required for `uv run pytest`.
 Live evaluation tests are marked `@pytest.mark.live` and run via `uv run pytest -m live`.
 """
+
 from __future__ import annotations
 
 import base64
@@ -80,6 +81,29 @@ def test_schemas_are_immutable():
     req = AskRequest(question="immutable?")
     with pytest.raises(ValidationError):
         req.question = "mutated"  # type: ignore[misc]
+
+
+@pytest.mark.unit
+def test_ask_request_agent_budget_defaults_and_bounds():
+    req = AskRequest(question="What is ARR?")
+    assert req.max_rewrites == 2
+    assert req.inspect_visuals is True
+    with pytest.raises(ValidationError):
+        AskRequest(question="q", max_rewrites=4)
+
+
+@pytest.mark.unit
+def test_ask_response_agent_fields_backward_compatible():
+    from app.models.schemas import AgentStepTrace
+
+    step = AgentStepTrace(node="retrieve_hybrid", detail="hits=2", elapsed_ms=1.2)
+    resp = AskResponse(answer="ok", sources=["d1"], citations=["d1"], trace=[step])
+    assert resp.abstained is False
+    assert resp.rewrites_used == 0
+    assert resp.visuals_inspected == []
+    assert resp.trace[0].node == "retrieve_hybrid"
+    with pytest.raises(ValidationError):
+        step.node = "mutated"  # type: ignore[misc]
 
 
 # --- atlas pipeline builder & collection store (unit) -------------------------
@@ -292,7 +316,7 @@ def test_security_headers_auth_and_rate_limiting(monkeypatch: pytest.MonkeyPatch
 
     # 2. Path traversal sanitization on doc_id
     assert sanitize_doc_id("../../etc/passwd") == "passwd"
-    assert sanitize_doc_id("///...///") .startswith("doc-")
+    assert sanitize_doc_id("///...///").startswith("doc-")
 
     # 3. API token authentication (401 without valid key, 200 with X-API-Key or Bearer)
     monkeypatch.setenv("API_AUTH_TOKEN", "secret-enterprise-token")
