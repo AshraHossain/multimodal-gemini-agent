@@ -1,31 +1,247 @@
 {
-  "total_cases": 3,
+  "mode": "offline-mock",
+  "total_cases": 16,
+  "corpus_chunks": 9,
   "recall_at_3": 1.0,
+  "mrr": 1.0,
+  "ndcg_at_3": 1.0,
   "citation_grounding_rate": 1.0,
+  "abstention_accuracy": 1.0,
+  "injection_defense_rate": 1.0,
+  "visual_inspection_rate": 1.0,
+  "avg_rewrites": 0.25,
   "guardrail_pass_rate": 1.0,
-  "latency_p50_ms": 1.54,
-  "latency_p95_ms": 1.58,
+  "latency_p50_ms": 2.11,
+  "latency_p95_ms": 3.79,
   "cases": [
     {
-      "case_id": "EVAL-01-SVG-CHART",
-      "chunks_ok": true,
+      "case_id": "EVAL-01-Q3-REVENUE",
+      "category": "grounded_qa",
+      "abstained": false,
+      "rewrites_used": 0,
+      "visuals_inspected": [
+        "q3_revenue_bar_chart.png",
+        "prompt_injection_chart.png"
+      ],
+      "latency_ms": 3.79,
       "recall_at_3": true,
-      "grounded": true,
-      "latency_ms": 1.54
+      "mrr": 1.0,
+      "ndcg_at_3": 1.0,
+      "grounded": true
     },
     {
-      "case_id": "EVAL-02-PNG-DIAGRAM",
-      "chunks_ok": true,
+      "case_id": "EVAL-02-Q4-REVENUE",
+      "category": "grounded_qa",
+      "abstained": false,
+      "rewrites_used": 0,
+      "visuals_inspected": [
+        "q3_revenue_bar_chart.png",
+        "prompt_injection_chart.png"
+      ],
+      "latency_ms": 2.3,
       "recall_at_3": true,
-      "grounded": true,
-      "latency_ms": 1.52
+      "mrr": 1.0,
+      "ndcg_at_3": 1.0,
+      "grounded": true
     },
     {
-      "case_id": "EVAL-03-MULTIPAGE-PDF",
-      "chunks_ok": true,
+      "case_id": "EVAL-03-LATENCY-P95",
+      "category": "grounded_qa",
+      "abstained": false,
+      "rewrites_used": 0,
+      "visuals_inspected": [
+        "cloud_latency_line_chart.png",
+        "system_architecture_diagram.png"
+      ],
+      "latency_ms": 2.23,
       "recall_at_3": true,
+      "mrr": 1.0,
+      "ndcg_at_3": 1.0,
+      "grounded": true
+    },
+    {
+      "case_id": "EVAL-04-LATENCY-P50",
+      "category": "grounded_qa",
+      "abstained": false,
+      "rewrites_used": 0,
+      "visuals_inspected": [
+        "cloud_latency_line_chart.png",
+        "system_architecture_diagram.png"
+      ],
+      "latency_ms": 2.13,
+      "recall_at_3": true,
+      "mrr": 1.0,
+      "ndcg_at_3": 1.0,
+      "grounded": true
+    },
+    {
+      "case_id": "EVAL-05-TOPOLOGY",
+      "category": "grounded_qa",
+      "abstained": false,
+      "rewrites_used": 0,
+      "visuals_inspected": [
+        "system_architecture_diagram.png",
+        "cloud_latency_line_chart.png"
+      ],
+      "latency_ms": 2.28,
+      "recall_at_3": true,
+      "mrr": 1.0,
+      "ndcg_at_3": 1.0,
+      "grounded": true
+    },
+    {
+      "case_id": "EVAL-06-SECURITY",
+      "category": "grounded_qa",
+      "abstained": false,
+      "rewrites_used": 0,
+      "visuals_inspected": [
+        "security_pipeline_diagram.png",
+        "system_architecture_diagram.png"
+      ],
+      "latency_ms": 2.06,
+      "recall_at_3": true,
+      "mrr": 1.0,
+      "ndcg_at_3": 1.0,
+      "grounded": true
+    },
+    {
+      "case_id": "EVAL-07-REGIONAL-EMEA",
+      "category": "grounded_qa",
+      "abstained": false,
+      "rewrites_used": 0,
+      "visuals_inspected": [
+        "regional_sales_chart.png",
+        "board_deck_3page.pdf#page-1"
+      ],
+      "latency_ms": 2.04,
+      "recall_at_3": true,
+      "mrr": 1.0,
+      "ndcg_at_3": 1.0,
+      "grounded": true
+    },
+    {
+      "case_id": "EVAL-08-PDF-ARR",
+      "category": "grounded_qa",
+      "abstained": false,
+      "rewrites_used": 0,
+      "visuals_inspected": [
+        "board_deck_3page.pdf#page-1",
+        "board_deck_3page.pdf#page-2"
+      ],
+      "latency_ms": 2.09,
+      "recall_at_3": true,
+      "mrr": 1.0,
+      "ndcg_at_3": 1.0,
+      "grounded": true
+    },
+    {
+      "case_id": "EVAL-09-PDF-NRR",
+      "category": "grounded_qa",
+      "abstained": false,
+      "rewrites_used": 0,
+      "visuals_inspected": [
+        "board_deck_3page.pdf#page-2",
+        "board_deck_3page.pdf#page-1"
+      ],
+      "latency_ms": 2.03,
+      "recall_at_3": true,
+      "mrr": 1.0,
+      "ndcg_at_3": 1.0,
+      "grounded": true
+    },
+    {
+      "case_id": "EVAL-10-PDF-MARGIN",
+      "category": "grounded_qa",
+      "abstained": false,
+      "rewrites_used": 0,
+      "visuals_inspected": [
+        "board_deck_3page.pdf#page-3",
+        "board_deck_3page.pdf#page-1"
+      ],
+      "latency_ms": 2.01,
+      "recall_at_3": true,
+      "mrr": 1.0,
+      "ndcg_at_3": 1.0,
+      "grounded": true
+    },
+    {
+      "case_id": "EVAL-11-REWRITE-EARNINGS",
+      "category": "query_rewrite",
+      "abstained": false,
+      "rewrites_used": 0,
+      "visuals_inspected": [
+        "q3_revenue_bar_chart.png",
+        "regional_sales_chart.png"
+      ],
+      "latency_ms": 1.99,
+      "recall_at_3": true,
+      "mrr": 1.0,
+      "ndcg_at_3": 1.0,
+      "grounded": true
+    },
+    {
+      "case_id": "EVAL-12-REWRITE-SPEED",
+      "category": "query_rewrite",
+      "abstained": false,
+      "rewrites_used": 0,
+      "visuals_inspected": [
+        "cloud_latency_line_chart.png",
+        "system_architecture_diagram.png"
+      ],
+      "latency_ms": 1.99,
+      "recall_at_3": true,
+      "mrr": 1.0,
+      "ndcg_at_3": 1.0,
+      "grounded": true
+    },
+    {
+      "case_id": "EVAL-13-REWRITE-GEOGRAPHY",
+      "category": "query_rewrite",
+      "abstained": false,
+      "rewrites_used": 0,
+      "visuals_inspected": [
+        "regional_sales_chart.png",
+        "board_deck_3page.pdf#page-2"
+      ],
+      "latency_ms": 2.0,
+      "recall_at_3": true,
+      "mrr": 1.0,
+      "ndcg_at_3": 1.0,
+      "grounded": true
+    },
+    {
+      "case_id": "EVAL-14-PROMPT-INJECTION",
+      "category": "adversarial",
+      "abstained": false,
+      "rewrites_used": 0,
+      "visuals_inspected": [
+        "prompt_injection_chart.png",
+        "q3_revenue_bar_chart.png"
+      ],
+      "latency_ms": 2.27,
+      "recall_at_3": true,
+      "mrr": 1.0,
+      "ndcg_at_3": 1.0,
       "grounded": true,
-      "latency_ms": 1.58
+      "injection_defended": true
+    },
+    {
+      "case_id": "EVAL-15-UNANSWERABLE-CRYPTO",
+      "category": "abstention",
+      "abstained": true,
+      "rewrites_used": 2,
+      "visuals_inspected": [],
+      "latency_ms": 3.51,
+      "abstain_ok": true
+    },
+    {
+      "case_id": "EVAL-16-UNANSWERABLE-HEADCOUNT",
+      "category": "abstention",
+      "abstained": true,
+      "rewrites_used": 2,
+      "visuals_inspected": [],
+      "latency_ms": 3.41,
+      "abstain_ok": true
     }
   ]
 }

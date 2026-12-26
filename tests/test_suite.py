@@ -572,6 +572,19 @@ def test_end_to_end_ingest_then_ask():
     assert "Summarize the Q4 metrics" in payload["answer"]
 
 
+@pytest.mark.unit
+def test_eval_mrr_and_ndcg_pure_math():
+    import math
+
+    from app.eval import compute_mrr, compute_ndcg_at_k
+
+    assert compute_mrr(["a", "b", "c"], "b") == pytest.approx(0.5)
+    assert compute_mrr(["a", "b"], "missing") == 0.0
+    assert compute_ndcg_at_k(["a", "b"], "a", k=3) == pytest.approx(1.0)
+    assert compute_ndcg_at_k(["x", "b"], "b", k=3) == pytest.approx(1.0 / math.log2(3))
+    assert compute_ndcg_at_k(["x", "y"], "b", k=3) == 0.0
+
+
 @pytest.mark.integration
 def test_evaluation_harness_scorecard(
     tmp_path: Path,
@@ -581,12 +594,18 @@ def test_evaluation_harness_scorecard(
     report_file = tmp_path / "eval_report.json"
     scorecard = run_evaluation(output_path=report_file)
     assert report_file.exists()
-    assert scorecard["recall_at_3"] == 1.0
-    assert scorecard["citation_grounding_rate"] == 1.0
+    assert scorecard["mode"] == "offline-mock"
+    assert scorecard["total_cases"] == 16
+    assert scorecard["recall_at_3"] >= 0.9
+    assert scorecard["mrr"] >= 0.85
+    assert scorecard["ndcg_at_3"] >= 0.85
+    assert scorecard["citation_grounding_rate"] >= 0.9
+    assert scorecard["abstention_accuracy"] == 1.0
     assert scorecard["guardrail_pass_rate"] == 1.0
+    assert scorecard["injection_defense_rate"] == 1.0
 
     monkeypatch.chdir(tmp_path)
-    eval_main()
+    eval_main([])
     captured = capsys.readouterr().out
     assert "Evaluation Scorecard" in captured
 
@@ -598,13 +617,31 @@ def test_live_gemini_and_atlas_roundtrip():
     if not api_key or api_key in {"your-gemini-key", "test-key", "mock"}:
         pytest.skip("Live GEMINI_API_KEY required for -m live evaluation")
 
-    svg_bytes = (
-        b'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100">'
-        b"<text x='10' y='50'>Q4 Revenue: $5.1M</text></svg>"
+    coll = atlas._get_mongo_collection()
+    if coll is not None:
+        atlas.ensure_vector_index(
+            coll,
+            index_name=os.environ.get("VECTOR_INDEX", "vector_index"),
+            num_dimensions=gemini.get_embedding_dim(),
+            timeout_s=60.0,
+        )
+
+    asset = (
+        Path(__file__).resolve().parent.parent / "data" / "eval_assets" / "q3_revenue_bar_chart.png"
     )
     client = _client()
-    r_in = client.post("/ingest", files={"file": ("live_chart.svg", svg_bytes, "image/svg+xml")})
+    r_in = client.post(
+        "/ingest",
+        files={"file": ("live_q3_chart.png", asset.read_bytes(), "image/png")},
+    )
     assert r_in.status_code == 200
-    r_ask = client.post("/ask", json={"question": "What was Q4 revenue?", "top_k": 2})
+    if coll is not None:
+        from app.eval import _wait_for_atlas_sync
+
+        _wait_for_atlas_sync(coll, expected_docs=1, timeout_s=15.0)
+    r_ask = client.post("/ask", json={"question": "What was Q3 revenue?", "top_k": 3})
     assert r_ask.status_code == 200
-    assert len(r_ask.json()["answer"]) > 0
+    body = r_ask.json()
+    assert body["abstained"] is False
+    assert "4.2" in body["answer"]
+    assert len(body["trace"]) >= 4

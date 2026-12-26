@@ -192,8 +192,39 @@ def _deterministic_vector(text: str, dim: int = DEFAULT_EMBEDDING_DIM) -> list[f
     return [round(v / norm, 6) for v in buckets]
 
 
+def _extract_png_text_chunks(image_bytes: bytes) -> str:
+    """Extract uncompressed standard PNG `tEXt` chunk values (pure helper)."""
+    import struct
+
+    if not image_bytes.startswith(b"\x89PNG\r\n\x1a\n"):
+        return ""
+    pos = 8
+    total = len(image_bytes)
+    parts: list[str] = []
+    while pos + 12 <= total:
+        length = struct.unpack(">I", image_bytes[pos : pos + 4])[0]
+        chunk_type = image_bytes[pos + 4 : pos + 8]
+        data_start = pos + 8
+        data_end = data_start + length
+        if data_end + 4 > total:
+            break
+        if chunk_type == b"tEXt":
+            raw_chunk = image_bytes[data_start:data_end]
+            _, _, val = raw_chunk.partition(b"\x00")
+            decoded = val.decode("latin-1", errors="ignore").strip()
+            if decoded:
+                parts.append(decoded)
+        pos = data_end + 4
+        if chunk_type == b"IEND":
+            break
+    return " ".join(parts)
+
+
 def _extract_ascii_summary(image_bytes: bytes, limit: int = 40) -> str:
-    """Deterministically pull readable ASCII tokens from raw/PNG tEXt bytes in offline mode."""
+    """Deterministically pull readable text from PNG tEXt chunks or raw bytes in offline mode."""
+    png_text = _extract_png_text_chunks(image_bytes)
+    if png_text:
+        return png_text
     tokens = [
         m.decode("ascii", errors="ignore")
         for m in re.findall(rb"[A-Za-z0-9$%+._-]{2,}", image_bytes)

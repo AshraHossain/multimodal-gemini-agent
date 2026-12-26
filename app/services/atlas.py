@@ -86,7 +86,13 @@ def ensure_vector_index(
     timeout_s: float = 30.0,
     poll_interval_s: float = 0.5,
 ) -> str:
-    """Idempotently ensure the Atlas Vector Search index exists and is READY/queryable."""
+    """Idempotently ensure collection + Atlas Vector Search index exist and are READY/queryable."""
+    db = getattr(collection, "database", None)
+    coll_name = getattr(collection, "name", None)
+    if db is not None and coll_name and hasattr(db, "list_collection_names"):
+        if coll_name not in db.list_collection_names():
+            db.create_collection(coll_name)
+
     existing = list(collection.list_search_indexes(name=index_name))
     created = False
     if not existing:

@@ -1,42 +1,26 @@
 # CLAUDE.md — Multimodal AI Agent with Gemini
 
-Read [AGENTS.md](AGENTS.md) for the shared project overview, architecture map, and core invariants.
+Read [AGENTS.md](AGENTS.md) for the shared project overview, architecture map, verified commands, and core invariants.
 
 ## What this repo is
 
-A Python 3.11+ FastAPI service that ingests visual documents (`POST /ingest`) and answers multimodal questions (`POST /ask`) using Google Gemini (`google-genai`) and MongoDB Atlas Vector Search (`$vectorSearch` on `vector_index`).
+A Python 3.11+ FastAPI service that ingests visual documents (`POST /ingest`, `pymupdf` PDF-to-PNG rendering + `VisualAssetStore`) and answers grounded multimodal questions (`POST /ask`) via a bounded **LangGraph `StateGraph`** agent over **Google Gemini** (`google-genai`, `gemini-2.5-flash` + `gemini-embedding-001` 768-dim) and **MongoDB Atlas Vector Search** (`$vectorSearch` + pure-Python BM25/RRF hybrid fusion).
 
-## Commands
+## Quick Commands
 
 ```bash
-make setup                                                   # uv sync
-make check                                                   # ruff + pytest (>=80% cov) + evaluation harness
-uv run uvicorn app.main:app --reload                         # run local API server
-uv run pytest                                                # offline unit + integration tests (36 pass)
-uv run pytest --cov=app --cov-report=term-missing            # verify >=80% coverage (currently 93%+)
-uv run pytest -m live                                        # live Gemini + Atlas smoke tests
-uv run python -m app.eval                                    # run evaluation benchmark -> data/eval_report.json
-uv run ruff check . && uv run ruff format --check .          # lint & formatting check
+make setup            # uv sync
+make check            # ruff lint + pytest (>=80% cov, 94%+) + 16-case offline eval
+make atlas-up         # start pinned Docker mongodb/mongodb-atlas-local:8.0.6
+make eval-live        # run 16-case live Gemini (+ Atlas Local) evaluation
+make dev              # uv run uvicorn app.main:app --reload
+uv run pytest -m live # live Gemini + Atlas smoke test
 ```
 
-## Layout
+## Non-Negotiable Rules
 
-- `app/main.py` — FastAPI app, `X-Request-ID` & latency middleware, `GET /health`, `GET /readyz`.
-- `app/eval.py` — Reproducible multimodal evaluation & latency benchmark runner.
-- `app/models/schemas.py` — Frozen Pydantic models: `IngestRequest`, `IngestResponse`, `AskRequest`, `AskResponse`.
-- `app/routers/ingest.py` — `POST /ingest` (MIME/size guardrails, multi-page PDF chunking, caption -> embed -> store).
-- `app/routers/ask.py` — `POST /ask` (embed question -> retrieve top-k -> multimodal Gemini answer).
-- `app/services/gemini.py` — `caption_image`, `embed_text`, `answer`, `sanitize_untrusted_text`, `split_visual_chunks`.
-- `app/services/atlas.py` — `vector_search_pipeline` (pure), `VECTOR_INDEX_DEFINITION`, `store_document`, `search_similar`.
-- `app/services/embedding.py` — `cosine_similarity`, `rank_by_similarity` (pure), and `to_vector`.
-- `data/` — `sample_chart.svg` and `eval_report.json`.
-- `tests/test_suite.py` — 36 offline unit/integration tests + 1 `@pytest.mark.live` test.
-
-## Repo-Specific Rules
-
-- Keep `app/models/schemas.py` as the sole definition of request/response payloads (`ConfigDict(frozen=True)`).
-- Keep `app/routers/` free of direct `google.genai` or `pymongo` imports; delegate all external I/O to `app/services/`.
-- Keep `atlas.vector_search_pipeline`, `embedding.cosine_similarity`, and `embedding.rank_by_similarity` pure (no network/DB calls, no similarity math in prompts).
-- All default tests in `tests/test_suite.py` must run offline (`GEMINI_MOCK=1`, `ATLAS_MOCK=1`).
-- Path-scoped rules live in `.claude/rules/` (mirrored in `.agents/rules/`).
-- Repo-specific multi-step procedures live in `.claude/skills/` (linked in `.agents/skills/`).
+- Keep `app/models/schemas.py` as the sole frozen Pydantic DTO source (`ConfigDict(frozen=True)`).
+- Keep `app/routers/` free of `google.genai`, `pymongo`, `langgraph`, and `pymupdf` imports.
+- Keep pure math (`embedding.py`, `atlas.vector_search_pipeline`, `agent.grade_evidence_score`, `agent.verify_grounded_citations`) side-effect-free and deterministic.
+- Keep default `uv run pytest` 100% offline (`GEMINI_MOCK=1`, `ATLAS_MOCK=1`).
+- See [PLANNING.md](PLANNING.md) for architecture and [SECURITY.md](SECURITY.md) for guardrails.

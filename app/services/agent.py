@@ -12,7 +12,7 @@ from langgraph.graph import END, START, StateGraph
 from app.models.schemas import AgentStepTrace, AskResponse
 from app.services import atlas, embedding, gemini, visual_store
 
-MIN_EVIDENCE_SCORE_OFFLINE: float = 0.15
+MIN_EVIDENCE_SCORE_OFFLINE: float = 0.25
 MIN_EVIDENCE_SCORE_LIVE: float = 0.35
 ABSTENTION_MESSAGE: str = (
     "Insufficient grounded evidence in the indexed visual documents to answer this question."
