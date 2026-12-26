@@ -20,7 +20,7 @@ from app.eval import run_evaluation
 from app.main import reset_rate_limiter
 from app.models.schemas import AskRequest, AskResponse, IngestResponse
 from app.routers.ingest import MAX_UPLOAD_BYTES, sanitize_doc_id
-from app.services import atlas, gemini
+from app.services import agent, atlas, gemini, visual_store
 from app.services.atlas import vector_search_pipeline
 from app.services.embedding import cosine_similarity, rank_by_similarity, to_vector
 
@@ -37,6 +37,7 @@ def _clean_offline_environment(
     monkeypatch.setenv("RATE_LIMIT_PER_MINUTE", "120")
     reset_rate_limiter()
     atlas.reset_memory_store()
+    visual_store.reset_visual_store()
 
 
 def _client():
@@ -207,6 +208,8 @@ def test_readyz_reports_modes():
     assert body["status"] == "ready"
     assert body["gemini_mode"] == "offline-mock"
     assert body["atlas_mode"] == "in-memory-fallback"
+    assert body["agent_engine"] == "langgraph"
+    assert body["visual_store_mode"] == "in-memory"
 
 
 @pytest.mark.integration
@@ -287,7 +290,44 @@ def test_ask_returns_answer_field():
     resp = _client().post("/ask", json={"question": "What is Q3 revenue?"})
     assert resp.status_code == 200
     body = resp.json()
-    assert "answer" in body and "Q3 revenue" in body["answer"]
+    assert body["abstained"] is True
+    assert body["sources"] == []
+    assert "Insufficient grounded evidence" in body["answer"]
+
+
+@pytest.mark.integration
+def test_ask_returns_grounded_answer_with_trace_and_visual_inspection():
+    client = _client()
+    files = {"file": ("q3_rev.png", b"\x89PNG\r\n\x1a\nQ3 Revenue $4.2M", "image/png")}
+    assert client.post("/ingest", files=files).status_code == 200
+
+    resp = client.post("/ask", json={"question": "What is Q3 revenue?", "top_k": 3})
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["abstained"] is False
+    assert "q3_rev.png" in body["sources"]
+    assert "q3_rev.png" in body["citations"]
+    assert "q3_rev.png" in body["visuals_inspected"]
+    assert len(body["trace"]) >= 4
+
+
+@pytest.mark.integration
+def test_ask_maps_provider_and_timeout_errors_safely(monkeypatch: pytest.MonkeyPatch):
+    def raise_timeout(*args: Any, **kwargs: Any) -> AskResponse:
+        raise agent.AgentTimeoutError("secret-key-leak")
+
+    monkeypatch.setattr(agent, "run_multimodal_agent", raise_timeout)
+    r_504 = _client().post("/ask", json={"question": "What is Q3 revenue?"})
+    assert r_504.status_code == 504
+    assert "secret-key-leak" not in r_504.text
+
+    def raise_provider(*args: Any, **kwargs: Any) -> AskResponse:
+        raise agent.AgentProviderError("mongodb://secret-uri")
+
+    monkeypatch.setattr(agent, "run_multimodal_agent", raise_provider)
+    r_502 = _client().post("/ask", json={"question": "What is Q3 revenue?"})
+    assert r_502.status_code == 502
+    assert "secret-uri" not in r_502.text
 
 
 @pytest.mark.integration

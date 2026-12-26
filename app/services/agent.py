@@ -130,7 +130,8 @@ def grade_evidence_score(
 
     best_overlap = 0.0
     for cand in candidates[:2]:
-        cand_terms = set(embedding.tokenize(str(cand.get("text", ""))))
+        haystack = f"{cand.get('doc_id', '')} {cand.get('text', '')}"
+        cand_terms = set(embedding.tokenize(haystack))
         overlap = len(q_terms & cand_terms) / len(q_terms)
         if overlap > best_overlap:
             best_overlap = overlap
