@@ -321,7 +321,7 @@ def run_evaluation(
                 grounded = (
                     ask_resp.status_code == 200
                     and not abstained
-                    and (len(citations) > 0 or len(sources) > 0)
+                    and len(citations) > 0
                     and token_ok
                 )
                 if grounded:
@@ -329,6 +329,7 @@ def run_evaluation(
                 if visuals_inspected:
                     visual_inspection_hits += 1
 
+                entry["citations"] = citations
                 entry["recall_at_3"] = recalled
                 entry["mrr"] = mrr
                 entry["ndcg_at_3"] = ndcg

@@ -23,6 +23,8 @@ async def ask(req: AskRequest) -> AskResponse:
             image_bytes = base64.b64decode(req.image_b64, validate=True)
         except (binascii.Error, ValueError) as exc:
             raise HTTPException(status_code=400, detail="Invalid base64 in image_b64") from exc
+        if not image_bytes:
+            raise HTTPException(status_code=400, detail="Empty image_b64 payload")
         if len(image_bytes) > ingest_router.MAX_UPLOAD_BYTES:
             raise HTTPException(
                 status_code=413,

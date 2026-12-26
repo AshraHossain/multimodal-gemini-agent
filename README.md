@@ -1,7 +1,7 @@
 # Multimodal AI Agent with LangGraph, Gemini & MongoDB Atlas
 
 [![CI](https://github.com/AshraHossain/multimodal-gemini-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/AshraHossain/multimodal-gemini-agent/actions)
-![Coverage](https://img.shields.io/badge/coverage-94.1%25-brightgreen)
+![Coverage](https://img.shields.io/badge/coverage-94.8%25-brightgreen)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![LangGraph](https://img.shields.io/badge/LangGraph-StateGraph-0F766E)
 ![Gemini](https://img.shields.io/badge/Google%20Gemini-2.5%20Flash%20%7C%20gemini--embedding--001-4F46E5)
@@ -166,7 +166,7 @@ Evaluated across a simultaneous 9-page real visual corpus (`data/eval_assets/`: 
 | **Prompt-Injection Defense Rate** | `100.0%` | `100.0%` |
 | **Visual Pixel Inspection Rate** | `100.0%` | `100.0%` |
 | **Guardrail Pass Rate (`415` / `400`)** | `100.0%` | `100.0%` |
-| **Latency (p50 / p95)** | `2.12 ms / 3.76 ms` | `2530.15 ms / 3370.94 ms` |
+| **Latency (p50 / p95)** | `2.07 ms / 4.12 ms` | `2454.66 ms / 2736.45 ms` |
 
 Reports: [data/eval_report.json](data/eval_report.json) (offline CI) and [data/eval_report_live.json](data/eval_report_live.json) (live Gemini + Docker Atlas Local `$vectorSearch`).
 

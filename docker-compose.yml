@@ -28,6 +28,7 @@ services:
       - "27017:27017"
     volumes:
       - atlas_local_data:/data/db
+      - atlas_local_config:/data/configdb
     healthcheck:
       test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ ping: 1 }).ok"]
       interval: 10s
@@ -38,3 +39,4 @@ services:
 
 volumes:
   atlas_local_data:
+  atlas_local_config:

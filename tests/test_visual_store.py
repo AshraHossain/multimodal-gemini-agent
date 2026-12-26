@@ -64,6 +64,13 @@ def test_render_synthetic_pdf_falls_back_to_page_marker_split():
 
 
 @pytest.mark.unit
+def test_render_synthetic_pdf_enforces_max_pdf_pages_cap():
+    bomb = b"%PDF-1.7\n" + (b"/Type /Page\n" * (visual_store.MAX_PDF_PAGES + 1))
+    with pytest.raises(visual_store.PDFPageLimitError):
+        visual_store.render_visual_pages(bomb, mime_type="application/pdf")
+
+
+@pytest.mark.unit
 def test_render_svg_rasterizes_when_requested():
     svg = (
         b'<svg xmlns="http://www.w3.org/2000/svg" width="64" height="32">'

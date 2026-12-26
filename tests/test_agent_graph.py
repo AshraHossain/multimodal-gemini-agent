@@ -127,6 +127,13 @@ def test_agent_empty_store_abstains_without_image_and_answers_with_inline_image(
     assert resp_empty.citations == []
     assert resp_empty.answer == agent.ABSTENTION_MESSAGE
 
+    resp_empty_bytes = agent.run_multimodal_agent(
+        "What was Q3 revenue?",
+        top_k=3,
+        image_bytes=b"",
+    )
+    assert resp_empty_bytes.abstained is True
+
     resp_img = agent.run_multimodal_agent(
         "Read this chart",
         top_k=3,

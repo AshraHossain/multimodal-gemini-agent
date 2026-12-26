@@ -335,6 +335,9 @@ def test_ask_rejects_invalid_base64(monkeypatch: pytest.MonkeyPatch):
     resp = _client().post("/ask", json={"question": "Q?", "image_b64": "not_valid_base64!"})
     assert resp.status_code == 400
 
+    resp_empty = _client().post("/ask", json={"question": "Q?", "image_b64": ""})
+    assert resp_empty.status_code == 400
+
     import app.routers.ingest as ingest_mod
 
     monkeypatch.setattr(ingest_mod, "MAX_UPLOAD_BYTES", 8)
@@ -603,6 +606,8 @@ def test_evaluation_harness_scorecard(
     assert scorecard["abstention_accuracy"] == 1.0
     assert scorecard["guardrail_pass_rate"] == 1.0
     assert scorecard["injection_defense_rate"] == 1.0
+    grounded_cases = [c for c in scorecard["cases"] if c["category"] != "abstention"]
+    assert all("citations" in c and len(c["citations"]) > 0 for c in grounded_cases)
 
     monkeypatch.chdir(tmp_path)
     eval_main([])

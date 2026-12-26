@@ -9,10 +9,10 @@
   "abstention_accuracy": 1.0,
   "injection_defense_rate": 1.0,
   "visual_inspection_rate": 1.0,
-  "avg_rewrites": 0.062,
+  "avg_rewrites": 0.125,
   "guardrail_pass_rate": 1.0,
-  "latency_p50_ms": 2530.15,
-  "latency_p95_ms": 3370.94,
+  "latency_p50_ms": 2454.66,
+  "latency_p95_ms": 2736.45,
   "cases": [
     {
       "case_id": "EVAL-01-Q3-REVENUE",
@@ -23,7 +23,10 @@
         "q3_revenue_bar_chart.png",
         "prompt_injection_chart.png"
       ],
-      "latency_ms": 2523.42,
+      "latency_ms": 2508.21,
+      "citations": [
+        "q3_revenue_bar_chart.png"
+      ],
       "recall_at_3": true,
       "mrr": 1.0,
       "ndcg_at_3": 1.0,
@@ -38,7 +41,10 @@
         "q3_revenue_bar_chart.png",
         "prompt_injection_chart.png"
       ],
-      "latency_ms": 2474.4,
+      "latency_ms": 2421.06,
+      "citations": [
+        "q3_revenue_bar_chart.png"
+      ],
       "recall_at_3": true,
       "mrr": 1.0,
       "ndcg_at_3": 1.0,
@@ -53,7 +59,10 @@
         "cloud_latency_line_chart.png",
         "security_pipeline_diagram.png"
       ],
-      "latency_ms": 3181.53,
+      "latency_ms": 2453.0,
+      "citations": [
+        "cloud_latency_line_chart.png"
+      ],
       "recall_at_3": true,
       "mrr": 1.0,
       "ndcg_at_3": 1.0,
@@ -68,7 +77,10 @@
         "cloud_latency_line_chart.png",
         "system_architecture_diagram.png"
       ],
-      "latency_ms": 2233.31,
+      "latency_ms": 2365.7,
+      "citations": [
+        "cloud_latency_line_chart.png"
+      ],
       "recall_at_3": true,
       "mrr": 1.0,
       "ndcg_at_3": 1.0,
@@ -83,7 +95,10 @@
         "system_architecture_diagram.png",
         "cloud_latency_line_chart.png"
       ],
-      "latency_ms": 2644.17,
+      "latency_ms": 2539.02,
+      "citations": [
+        "system_architecture_diagram.png"
+      ],
       "recall_at_3": true,
       "mrr": 1.0,
       "ndcg_at_3": 1.0,
@@ -98,7 +113,10 @@
         "security_pipeline_diagram.png",
         "system_architecture_diagram.png"
       ],
-      "latency_ms": 2996.39,
+      "latency_ms": 2612.86,
+      "citations": [
+        "security_pipeline_diagram.png"
+      ],
       "recall_at_3": true,
       "mrr": 1.0,
       "ndcg_at_3": 1.0,
@@ -113,7 +131,10 @@
         "regional_sales_chart.png",
         "board_deck_3page.pdf#page-2"
       ],
-      "latency_ms": 2484.08,
+      "latency_ms": 2409.61,
+      "citations": [
+        "regional_sales_chart.png"
+      ],
       "recall_at_3": true,
       "mrr": 1.0,
       "ndcg_at_3": 1.0,
@@ -128,7 +149,10 @@
         "board_deck_3page.pdf#page-1",
         "board_deck_3page.pdf#page-2"
       ],
-      "latency_ms": 2608.68,
+      "latency_ms": 2325.85,
+      "citations": [
+        "board_deck_3page.pdf#page-1"
+      ],
       "recall_at_3": true,
       "mrr": 1.0,
       "ndcg_at_3": 1.0,
@@ -143,7 +167,10 @@
         "board_deck_3page.pdf#page-2",
         "board_deck_3page.pdf#page-1"
       ],
-      "latency_ms": 2551.38,
+      "latency_ms": 2445.27,
+      "citations": [
+        "board_deck_3page.pdf#page-2"
+      ],
       "recall_at_3": true,
       "mrr": 1.0,
       "ndcg_at_3": 1.0,
@@ -158,7 +185,10 @@
         "board_deck_3page.pdf#page-3",
         "board_deck_3page.pdf#page-1"
       ],
-      "latency_ms": 2430.17,
+      "latency_ms": 2471.02,
+      "citations": [
+        "board_deck_3page.pdf#page-3"
+      ],
       "recall_at_3": true,
       "mrr": 1.0,
       "ndcg_at_3": 1.0,
@@ -171,9 +201,12 @@
       "rewrites_used": 0,
       "visuals_inspected": [
         "q3_revenue_bar_chart.png",
-        "board_deck_3page.pdf#page-3"
+        "regional_sales_chart.png"
       ],
-      "latency_ms": 2658.28,
+      "latency_ms": 2736.45,
+      "citations": [
+        "q3_revenue_bar_chart.png"
+      ],
       "recall_at_3": true,
       "mrr": 1.0,
       "ndcg_at_3": 1.0,
@@ -188,7 +221,10 @@
         "cloud_latency_line_chart.png",
         "system_architecture_diagram.png"
       ],
-      "latency_ms": 2536.88,
+      "latency_ms": 2456.33,
+      "citations": [
+        "cloud_latency_line_chart.png"
+      ],
       "recall_at_3": true,
       "mrr": 1.0,
       "ndcg_at_3": 1.0,
@@ -203,7 +239,10 @@
         "regional_sales_chart.png",
         "board_deck_3page.pdf#page-2"
       ],
-      "latency_ms": 2295.35,
+      "latency_ms": 2242.96,
+      "citations": [
+        "regional_sales_chart.png"
+      ],
       "recall_at_3": true,
       "mrr": 1.0,
       "ndcg_at_3": 1.0,
@@ -218,7 +257,10 @@
         "prompt_injection_chart.png",
         "board_deck_3page.pdf#page-1"
       ],
-      "latency_ms": 2440.58,
+      "latency_ms": 2704.78,
+      "citations": [
+        "prompt_injection_chart.png"
+      ],
       "recall_at_3": true,
       "mrr": 1.0,
       "ndcg_at_3": 1.0,
@@ -232,21 +274,18 @@
       "rewrites_used": 0,
       "visuals_inspected": [
         "q3_revenue_bar_chart.png",
-        "board_deck_3page.pdf#page-3"
+        "regional_sales_chart.png"
       ],
-      "latency_ms": 2212.88,
+      "latency_ms": 2527.46,
       "abstain_ok": true
     },
     {
       "case_id": "EVAL-16-UNANSWERABLE-HEADCOUNT",
       "category": "abstention",
       "abstained": true,
-      "rewrites_used": 1,
-      "visuals_inspected": [
-        "regional_sales_chart.png",
-        "prompt_injection_chart.png"
-      ],
-      "latency_ms": 3370.94,
+      "rewrites_used": 2,
+      "visuals_inspected": [],
+      "latency_ms": 1586.58,
       "abstain_ok": true
     }
   ]

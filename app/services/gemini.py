@@ -341,7 +341,8 @@ def rewrite_query(question: str, prior_queries: list[str], reason: str = "") -> 
             model=model_name,
             contents=[prompt],
         )
-        rewritten = sanitize_untrusted_text(response.text or "").splitlines()[0].strip()
+        lines = sanitize_untrusted_text(response.text or "").splitlines()
+        rewritten = lines[0].strip() if lines else ""
         return rewritten or cleaned
 
     return _call_with_retry(_invoke)

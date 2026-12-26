@@ -72,6 +72,28 @@ def test_rewrite_query_offline_produces_distinct_refined_query():
 
 
 @pytest.mark.unit
+def test_rewrite_query_live_handles_empty_response(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv("GEMINI_MOCK", "0")
+    monkeypatch.setenv("GEMINI_API_KEY", "live-test-key-999")
+
+    class EmptyResp:
+        text = "   "
+
+    class FakeModels:
+        def generate_content(self, model: str, contents: Any) -> EmptyResp:
+            return EmptyResp()
+
+    class FakeClient:
+        def __init__(self, api_key: str, **kwargs: Any) -> None:
+            self.models = FakeModels()
+
+    import google.genai as genai_mod
+
+    monkeypatch.setattr(genai_mod, "Client", FakeClient)
+    assert gemini.rewrite_query("What is ARR?", ["What is ARR?"]) == "What is ARR?"
+
+
+@pytest.mark.unit
 def test_inspect_visuals_offline_and_live_mock_client(monkeypatch: pytest.MonkeyPatch):
     assert gemini.inspect_visuals("What is Q3 revenue?", []) == {}
 

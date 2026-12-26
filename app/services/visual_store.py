@@ -43,6 +43,10 @@ def _inject_png_text_chunk(png_bytes: bytes, keyword: str, text: str) -> bytes:
 def _split_synthetic_pdf(payload: bytes) -> list[tuple[bytes, str]]:
     """Fallback deterministic splitter for synthetic minimal PDF byte fixtures."""
     matches = list(_PDF_PAGE_PATTERN.finditer(payload))
+    if len(matches) > MAX_PDF_PAGES:
+        raise PDFPageLimitError(
+            f"PDF has {len(matches)} pages, exceeding limit of {MAX_PDF_PAGES} pages"
+        )
     if len(matches) <= 1:
         return [(payload, "application/pdf")]
     chunks: list[tuple[bytes, str]] = []
