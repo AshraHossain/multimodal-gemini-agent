@@ -1,200 +1,296 @@
 {
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/app/__init__.py": {
+  "app/__init__.py": {
     "mtime": 1794768572.226076,
     "seen": 1794771989.232956,
     "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/app/main.py": {
-    "mtime": 1794793935.5471647,
-    "seen": 1794794123.232833,
-    "ast_hash": "c662af78405c72872bef2d600d889e6a",
-    "semantic_hash": "c662af78405c72872bef2d600d889e6a"
+  "app/main.py": {
+    "mtime": 1798243366.523394,
+    "seen": 1798327059.348673,
+    "ast_hash": "5b2a2e1d06a40c7d7f2ddfa4b106c187",
+    "semantic_hash": "5b2a2e1d06a40c7d7f2ddfa4b106c187"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/app/models/__init__.py": {
+  "app/models/__init__.py": {
     "mtime": 1794768572.2262127,
     "seen": 1794771989.232959,
     "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/app/models/schemas.py": {
-    "mtime": 1794771665.266533,
-    "seen": 1794771989.23296,
-    "ast_hash": "9111b40c3a692ce4c887fe4f31ae94ae",
-    "semantic_hash": "9111b40c3a692ce4c887fe4f31ae94ae"
+  "app/models/schemas.py": {
+    "mtime": 1798243085.8969195,
+    "seen": 1798327059.348674,
+    "ast_hash": "73b8f2b16b6f54625ccf574f360b438c",
+    "semantic_hash": "73b8f2b16b6f54625ccf574f360b438c"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/app/routers/__init__.py": {
+  "app/routers/__init__.py": {
     "mtime": 1794768572.2263515,
     "seen": 1794771989.23296,
     "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/app/routers/ask.py": {
-    "mtime": 1794771665.2773685,
-    "seen": 1794771989.23296,
-    "ast_hash": "a78f4ee131448fad79a3985dc7271489",
-    "semantic_hash": "a78f4ee131448fad79a3985dc7271489"
+  "app/routers/ask.py": {
+    "mtime": 1798244046.666742,
+    "seen": 1798327059.348675,
+    "ast_hash": "cf2ba3be12685352af25829a657835da",
+    "semantic_hash": "cf2ba3be12685352af25829a657835da"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/app/routers/ingest.py": {
-    "mtime": 1794793935.5617325,
-    "seen": 1794794123.2328372,
-    "ast_hash": "02a6c72c5b70abf70b60f66c478c95ae",
-    "semantic_hash": "02a6c72c5b70abf70b60f66c478c95ae"
+  "app/routers/ingest.py": {
+    "mtime": 1798243145.2947452,
+    "seen": 1798327059.348675,
+    "ast_hash": "5b00560a6e9cde80b6431a8725da61ed",
+    "semantic_hash": "5b00560a6e9cde80b6431a8725da61ed"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/app/services/__init__.py": {
+  "app/services/__init__.py": {
     "mtime": 1794768572.2265756,
     "seen": 1794771989.232961,
     "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/app/services/atlas.py": {
-    "mtime": 1794771665.2972426,
-    "seen": 1794771989.232961,
-    "ast_hash": "7661e21792152fe822531fbb5a15ff9c",
-    "semantic_hash": "7661e21792152fe822531fbb5a15ff9c"
+  "app/services/atlas.py": {
+    "mtime": 1798243667.178371,
+    "seen": 1798327059.3486772,
+    "ast_hash": "4d201a915a3bac437766291dc5e18723",
+    "semantic_hash": "4d201a915a3bac437766291dc5e18723"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/app/services/embedding.py": {
-    "mtime": 1794771665.3064854,
-    "seen": 1794771989.2329621,
-    "ast_hash": "49a9670377b466d7eb6e90837ad005be",
-    "semantic_hash": "49a9670377b466d7eb6e90837ad005be"
+  "app/services/embedding.py": {
+    "mtime": 1798243187.2311265,
+    "seen": 1798327059.3486772,
+    "ast_hash": "432e4f4a2cd12efe7368332a9c9c9eaa",
+    "semantic_hash": "432e4f4a2cd12efe7368332a9c9c9eaa"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/app/services/gemini.py": {
-    "mtime": 1794793935.5745034,
-    "seen": 1794794123.2328389,
-    "ast_hash": "7d68bae1ed4ee04792ad9b0d79bc7544",
-    "semantic_hash": "7d68bae1ed4ee04792ad9b0d79bc7544"
+  "app/services/gemini.py": {
+    "mtime": 1798244046.6975303,
+    "seen": 1798327059.3486779,
+    "ast_hash": "681fd5c918aabce2cb56c4d6f1d65d54",
+    "semantic_hash": "681fd5c918aabce2cb56c4d6f1d65d54"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/pyproject.toml": {
-    "mtime": 1794771665.3321278,
-    "seen": 1794771989.2329621,
-    "ast_hash": "6623d7ac7c77b4421e665a1653f979d7",
-    "semantic_hash": "6623d7ac7c77b4421e665a1653f979d7"
+  "pyproject.toml": {
+    "mtime": 1798243018.2496097,
+    "seen": 1798327059.34868,
+    "ast_hash": "24ec730068015cd8eb64cda7aa71018f",
+    "semantic_hash": "24ec730068015cd8eb64cda7aa71018f"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/tests/test_suite.py": {
-    "mtime": 1794793935.5906527,
-    "seen": 1794794123.2328398,
-    "ast_hash": "6ab648711f7f37ac43dbf0c8541f34b3",
-    "semantic_hash": "6ab648711f7f37ac43dbf0c8541f34b3"
+  "tests/test_suite.py": {
+    "mtime": 1798244031.6357355,
+    "seen": 1798327059.348681,
+    "ast_hash": "c98ff7de8c0ade0efb9f910384127bbe",
+    "semantic_hash": "c98ff7de8c0ade0efb9f910384127bbe"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/.claude/rules/models-and-tests.md": {
+  ".claude/rules/models-and-tests.md": {
     "mtime": 1794771569.5356972,
     "seen": 1794771989.232963,
     "ast_hash": "b4b17e7d4913ba81834f2a357e5ae89e",
     "semantic_hash": "b4b17e7d4913ba81834f2a357e5ae89e"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/.claude/rules/routers.md": {
+  ".claude/rules/routers.md": {
     "mtime": 1794771566.926449,
     "seen": 1794771989.232964,
     "ast_hash": "5e569d85ad912c4c5a7cf65371f4fbd0",
     "semantic_hash": "5e569d85ad912c4c5a7cf65371f4fbd0"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/.claude/rules/services.md": {
+  ".claude/rules/services.md": {
     "mtime": 1794771567.799322,
     "seen": 1794771989.232964,
     "ast_hash": "883776337d3619c5216e0887c520777d",
     "semantic_hash": "883776337d3619c5216e0887c520777d"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/.claude/skills/add-multimodal-endpoint/SKILL.md": {
-    "mtime": 1794771571.1530533,
-    "seen": 1794771989.232964,
-    "ast_hash": "089b5f9f9d7c2f3fa3fbf103cfb7d843",
-    "semantic_hash": "089b5f9f9d7c2f3fa3fbf103cfb7d843"
+  ".claude/skills/add-multimodal-endpoint/SKILL.md": {
+    "mtime": 1794794424.9433005,
+    "seen": 1798327059.348683,
+    "ast_hash": "d3b22dc66121811bdfa6d94e2b8a35f7",
+    "semantic_hash": "d3b22dc66121811bdfa6d94e2b8a35f7"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/.claude/skills/atlas-vector-index/SKILL.md": {
+  ".claude/skills/atlas-vector-index/SKILL.md": {
     "mtime": 1794771572.2516396,
     "seen": 1794771989.2329652,
     "ast_hash": "d5261d44d30edbbb58b4cd096a86174b",
     "semantic_hash": "d5261d44d30edbbb58b4cd096a86174b"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/.github/workflows/ci.yml": {
+  ".github/workflows/ci.yml": {
     "mtime": 1794794092.9981549,
     "seen": 1794794123.232843,
     "ast_hash": "38949f209b5445d75432754b87919400",
     "semantic_hash": "38949f209b5445d75432754b87919400"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/AGENTS.md": {
-    "mtime": 1794794086.5800395,
-    "seen": 1794794123.232844,
-    "ast_hash": "69a06122fd7561d3ae955c0a4691fa50",
-    "semantic_hash": "69a06122fd7561d3ae955c0a4691fa50"
+  "AGENTS.md": {
+    "mtime": 1798243636.9305046,
+    "seen": 1798327059.348685,
+    "ast_hash": "d6f5dbc437400aa4a3bfc0cdeb4d2e40",
+    "semantic_hash": "d6f5dbc437400aa4a3bfc0cdeb4d2e40"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/CLAUDE.md": {
-    "mtime": 1794794087.3409297,
-    "seen": 1794794123.232844,
-    "ast_hash": "71834bf54b11c017cb100d36b9bd96c4",
-    "semantic_hash": "71834bf54b11c017cb100d36b9bd96c4"
+  "CLAUDE.md": {
+    "mtime": 1798243636.9563339,
+    "seen": 1798327059.348685,
+    "ast_hash": "8702215dcc5122257fbeb4ed4afccf6a",
+    "semantic_hash": "8702215dcc5122257fbeb4ed4afccf6a"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/CONTRIBUTING.md": {
+  "CONTRIBUTING.md": {
     "mtime": 1794771665.1308484,
     "seen": 1794771989.232966,
     "ast_hash": "7d6ae5fa88b06c84dab7a3a83f4bcb91",
     "semantic_hash": "7d6ae5fa88b06c84dab7a3a83f4bcb91"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/GEMINI.md": {
+  "GEMINI.md": {
     "mtime": 1794771564.97029,
     "seen": 1794771989.232966,
     "ast_hash": "ccbc481610646941b1dc696216c82b24",
     "semantic_hash": "ccbc481610646941b1dc696216c82b24"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/PLANNING.md": {
-    "mtime": 1794794088.1385455,
-    "seen": 1794794123.232845,
-    "ast_hash": "e78e36958078b9d6ccb635097782606f",
-    "semantic_hash": "e78e36958078b9d6ccb635097782606f"
+  "PLANNING.md": {
+    "mtime": 1798243636.9773953,
+    "seen": 1798327059.348686,
+    "ast_hash": "32d0548f07bc67a84029369e6c3508e3",
+    "semantic_hash": "32d0548f07bc67a84029369e6c3508e3"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/README.md": {
-    "mtime": 1794793935.5262794,
-    "seen": 1794794123.232846,
-    "ast_hash": "9b8539278a03f31dfd285160dc104a79",
-    "semantic_hash": "9b8539278a03f31dfd285160dc104a79"
+  "README.md": {
+    "mtime": 1798244294.7030218,
+    "seen": 1798327059.3486872,
+    "ast_hash": "e890e97d0904c98dd04455cb0eba6895",
+    "semantic_hash": "e890e97d0904c98dd04455cb0eba6895"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/TASK.md": {
-    "mtime": 1794794088.8873024,
-    "seen": 1794794123.2328472,
-    "ast_hash": "df8692db2061763ff388ccdd8c11b180",
-    "semantic_hash": "df8692db2061763ff388ccdd8c11b180"
+  "TASK.md": {
+    "mtime": 1798243637.0011137,
+    "seen": 1798327059.3486872,
+    "ast_hash": "462de32fb4471789651df7bcd068b285",
+    "semantic_hash": "462de32fb4471789651df7bcd068b285"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/plugins/README.md": {
+  "plugins/README.md": {
     "mtime": 1794794090.0611937,
     "seen": 1794794123.232848,
     "ast_hash": "d6dd8439f854af190a227fcd9d8527d0",
     "semantic_hash": "d6dd8439f854af190a227fcd9d8527d0"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/requirements.txt": {
+  "requirements.txt": {
     "mtime": 1794771400.3852825,
     "seen": 1794771989.2329679,
     "ast_hash": "c799e02d500185bc45aea1a490039ea3",
     "semantic_hash": "c799e02d500185bc45aea1a490039ea3"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/data/sample_chart.svg": {
+  "data/sample_chart.svg": {
     "mtime": 1794771599.3769693,
     "seen": 1794771989.2329679,
     "ast_hash": "f8215f9d66e9ad5343820584de9442b4",
     "semantic_hash": "f8215f9d66e9ad5343820584de9442b4"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/app/eval.py": {
-    "mtime": 1794793812.6168783,
-    "seen": 1794793882.312625,
-    "ast_hash": "952d14cbad54ec99be5cea1d1b662d69",
-    "semantic_hash": "952d14cbad54ec99be5cea1d1b662d69"
+  "app/eval.py": {
+    "mtime": 1798244046.7111309,
+    "seen": 1798327059.34867,
+    "ast_hash": "064a10a916c638b1469082c917c28403",
+    "semantic_hash": "064a10a916c638b1469082c917c28403"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/data/eval_report.json": {
-    "mtime": 1794794122.8698485,
-    "seen": 1794794123.2328389,
-    "ast_hash": "4bbcfe7597a5e70b96e443a6ac34cc6f",
-    "semantic_hash": "4bbcfe7597a5e70b96e443a6ac34cc6f"
+  "data/eval_report.json": {
+    "mtime": 1798244297.3343961,
+    "seen": 1798327059.3486788,
+    "ast_hash": "1552ed3bd7e3c0ae7e3c79211c3d3284",
+    "semantic_hash": "1552ed3bd7e3c0ae7e3c79211c3d3284"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/SECURITY.md": {
-    "mtime": 1794793753.5099034,
-    "seen": 1794793882.312638,
-    "ast_hash": "6257ca6d1287f4afe3f04109c9d56095",
-    "semantic_hash": "6257ca6d1287f4afe3f04109c9d56095"
+  "SECURITY.md": {
+    "mtime": 1798243636.906954,
+    "seen": 1798327059.3486872,
+    "ast_hash": "0f6488dd626f6d4de7dfbe393044e519",
+    "semantic_hash": "0f6488dd626f6d4de7dfbe393044e519"
   },
-  "/Users/ashraf-macbookair/projects/multimodal-gemini-agent/docker-compose.yml": {
-    "mtime": 1794794091.479736,
-    "seen": 1794794123.2328472,
-    "ast_hash": "79ab60757bf02bda47535606d13bbfb4",
-    "semantic_hash": "79ab60757bf02bda47535606d13bbfb4"
+  "docker-compose.yml": {
+    "mtime": 1798244203.994396,
+    "seen": 1798327059.348688,
+    "ast_hash": "3679d18583ec60e83707f8d026f04402",
+    "semantic_hash": "3679d18583ec60e83707f8d026f04402"
+  },
+  "app/services/agent.py": {
+    "mtime": 1798244046.6806235,
+    "seen": 1798327059.3486772,
+    "ast_hash": "3424288dc3249cb2e58490375b7248e2",
+    "semantic_hash": "3424288dc3249cb2e58490375b7248e2"
+  },
+  "app/services/visual_store.py": {
+    "mtime": 1798244046.649557,
+    "seen": 1798327059.3486779,
+    "ast_hash": "a49c413463b9849554a50747f988510e",
+    "semantic_hash": "a49c413463b9849554a50747f988510e"
+  },
+  "data/eval_report_live.json": {
+    "mtime": 1798244269.7407184,
+    "seen": 1798327059.3486788,
+    "ast_hash": "7afd50dcc7a8e624268882cf1dc80d09",
+    "semantic_hash": "7afd50dcc7a8e624268882cf1dc80d09"
+  },
+  "tests/test_agent_graph.py": {
+    "mtime": 1798244025.9030063,
+    "seen": 1798327059.34868,
+    "ast_hash": "8e74cde9a3af27b146508dd63ac66574",
+    "semantic_hash": "8e74cde9a3af27b146508dd63ac66574"
+  },
+  "tests/test_gemini_agent_primitives.py": {
+    "mtime": 1798244025.9154053,
+    "seen": 1798327059.34868,
+    "ast_hash": "4dbed82af16a71c793fbdb9fd789ca87",
+    "semantic_hash": "4dbed82af16a71c793fbdb9fd789ca87"
+  },
+  "tests/test_hybrid_atlas.py": {
+    "mtime": 1798243191.8731008,
+    "seen": 1798327059.348681,
+    "ast_hash": "b47f793a06f3a18c25b57095b32696fe",
+    "semantic_hash": "b47f793a06f3a18c25b57095b32696fe"
+  },
+  "tests/test_visual_store.py": {
+    "mtime": 1798244025.8701775,
+    "seen": 1798327059.348682,
+    "ast_hash": "0bcb176dcdc8e19cf9a23f5b92bf84b1",
+    "semantic_hash": "0bcb176dcdc8e19cf9a23f5b92bf84b1"
+  },
+  "docs/superpowers/plans/2026-12-25-langgraph-multimodal-agent.md": {
+    "mtime": 1798242886.987782,
+    "seen": 1798327059.348688,
+    "ast_hash": "42e6a32fbd8f0fb609a6ac74e5f99a67",
+    "semantic_hash": "42e6a32fbd8f0fb609a6ac74e5f99a67"
+  },
+  "docs/superpowers/specs/2026-12-25-langgraph-multimodal-agent-design.md": {
+    "mtime": 1798242624.4977112,
+    "seen": 1798327059.348688,
+    "ast_hash": "78c110b2478c6f9da15f82c37d2c9de0",
+    "semantic_hash": "78c110b2478c6f9da15f82c37d2c9de0"
+  },
+  "data/eval_assets/board_deck_3page.pdf": {
+    "mtime": 1798243423.8484507,
+    "seen": 1798327059.34869,
+    "ast_hash": "01f0f33880156cf24b83a06ebe455b04",
+    "semantic_hash": "01f0f33880156cf24b83a06ebe455b04"
+  },
+  "data/eval_assets/cloud_latency_line_chart.png": {
+    "mtime": 1798243423.785724,
+    "seen": 1798327059.34869,
+    "ast_hash": "9a3c9e7c505d2c0fea1550f2411240c0",
+    "semantic_hash": "9a3c9e7c505d2c0fea1550f2411240c0"
+  },
+  "data/eval_assets/prompt_injection_chart.png": {
+    "mtime": 1798243423.837798,
+    "seen": 1798327059.348691,
+    "ast_hash": "d32a8ccb9279e8055342e4e51cff83f9",
+    "semantic_hash": "d32a8ccb9279e8055342e4e51cff83f9"
+  },
+  "data/eval_assets/q3_revenue_bar_chart.png": {
+    "mtime": 1798243423.7699006,
+    "seen": 1798327059.348691,
+    "ast_hash": "23e16ad870e7c868c8968ebbb835598b",
+    "semantic_hash": "23e16ad870e7c868c8968ebbb835598b"
+  },
+  "data/eval_assets/regional_sales_chart.png": {
+    "mtime": 1798243423.8214676,
+    "seen": 1798327059.348691,
+    "ast_hash": "a50d209f9a69df58c35057cc447987da",
+    "semantic_hash": "a50d209f9a69df58c35057cc447987da"
+  },
+  "data/eval_assets/security_pipeline_diagram.png": {
+    "mtime": 1798243423.8109655,
+    "seen": 1798327059.348692,
+    "ast_hash": "832415c91ed7db7f9d05daad15021952",
+    "semantic_hash": "832415c91ed7db7f9d05daad15021952"
+  },
+  "data/eval_assets/system_architecture_diagram.png": {
+    "mtime": 1798243423.7986255,
+    "seen": 1798327059.348692,
+    "ast_hash": "0e8f6fed6f93bc6b5ec9c873bc409d7e",
+    "semantic_hash": "0e8f6fed6f93bc6b5ec9c873bc409d7e"
   }
 }
