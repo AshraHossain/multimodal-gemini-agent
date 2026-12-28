@@ -1,4 +1,4 @@
-.PHONY: setup dev test lint eval check docker-build
+.PHONY: setup dev test lint eval eval-live check docker-build atlas-up atlas-down
 
 setup:
 	uv sync
@@ -15,7 +15,16 @@ test:
 eval:
 	uv run python -m app.eval
 
+eval-live:
+	uv run python -m app.eval --live
+
 check: lint test eval
 
 docker-build:
 	docker build -t multimodal-gemini-agent:latest .
+
+atlas-up:
+	docker compose --profile atlas-local up -d --wait atlas-local
+
+atlas-down:
+	docker compose --profile atlas-local down

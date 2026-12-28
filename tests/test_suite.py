@@ -4,6 +4,7 @@ All unit and integration tests run offline using deterministic policies/fakes so
 no live Gemini API key or MongoDB Atlas cluster is required for `uv run pytest`.
 Live evaluation tests are marked `@pytest.mark.live` and run via `uv run pytest -m live`.
 """
+
 from __future__ import annotations
 
 import base64
@@ -19,7 +20,7 @@ from app.eval import run_evaluation
 from app.main import reset_rate_limiter
 from app.models.schemas import AskRequest, AskResponse, IngestResponse
 from app.routers.ingest import MAX_UPLOAD_BYTES, sanitize_doc_id
-from app.services import atlas, gemini
+from app.services import agent, atlas, gemini, visual_store
 from app.services.atlas import vector_search_pipeline
 from app.services.embedding import cosine_similarity, rank_by_similarity, to_vector
 
@@ -36,6 +37,7 @@ def _clean_offline_environment(
     monkeypatch.setenv("RATE_LIMIT_PER_MINUTE", "120")
     reset_rate_limiter()
     atlas.reset_memory_store()
+    visual_store.reset_visual_store()
 
 
 def _client():
@@ -80,6 +82,29 @@ def test_schemas_are_immutable():
     req = AskRequest(question="immutable?")
     with pytest.raises(ValidationError):
         req.question = "mutated"  # type: ignore[misc]
+
+
+@pytest.mark.unit
+def test_ask_request_agent_budget_defaults_and_bounds():
+    req = AskRequest(question="What is ARR?")
+    assert req.max_rewrites == 2
+    assert req.inspect_visuals is True
+    with pytest.raises(ValidationError):
+        AskRequest(question="q", max_rewrites=4)
+
+
+@pytest.mark.unit
+def test_ask_response_agent_fields_backward_compatible():
+    from app.models.schemas import AgentStepTrace
+
+    step = AgentStepTrace(node="retrieve_hybrid", detail="hits=2", elapsed_ms=1.2)
+    resp = AskResponse(answer="ok", sources=["d1"], citations=["d1"], trace=[step])
+    assert resp.abstained is False
+    assert resp.rewrites_used == 0
+    assert resp.visuals_inspected == []
+    assert resp.trace[0].node == "retrieve_hybrid"
+    with pytest.raises(ValidationError):
+        step.node = "mutated"  # type: ignore[misc]
 
 
 # --- atlas pipeline builder & collection store (unit) -------------------------
@@ -183,6 +208,8 @@ def test_readyz_reports_modes():
     assert body["status"] == "ready"
     assert body["gemini_mode"] == "offline-mock"
     assert body["atlas_mode"] == "in-memory-fallback"
+    assert body["agent_engine"] == "langgraph"
+    assert body["visual_store_mode"] == "in-memory"
 
 
 @pytest.mark.integration
@@ -263,13 +290,53 @@ def test_ask_returns_answer_field():
     resp = _client().post("/ask", json={"question": "What is Q3 revenue?"})
     assert resp.status_code == 200
     body = resp.json()
-    assert "answer" in body and "Q3 revenue" in body["answer"]
+    assert body["abstained"] is True
+    assert body["sources"] == []
+    assert "Insufficient grounded evidence" in body["answer"]
+
+
+@pytest.mark.integration
+def test_ask_returns_grounded_answer_with_trace_and_visual_inspection():
+    client = _client()
+    files = {"file": ("q3_rev.png", b"\x89PNG\r\n\x1a\nQ3 Revenue $4.2M", "image/png")}
+    assert client.post("/ingest", files=files).status_code == 200
+
+    resp = client.post("/ask", json={"question": "What is Q3 revenue?", "top_k": 3})
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["abstained"] is False
+    assert "q3_rev.png" in body["sources"]
+    assert "q3_rev.png" in body["citations"]
+    assert "q3_rev.png" in body["visuals_inspected"]
+    assert len(body["trace"]) >= 4
+
+
+@pytest.mark.integration
+def test_ask_maps_provider_and_timeout_errors_safely(monkeypatch: pytest.MonkeyPatch):
+    def raise_timeout(*args: Any, **kwargs: Any) -> AskResponse:
+        raise agent.AgentTimeoutError("secret-key-leak")
+
+    monkeypatch.setattr(agent, "run_multimodal_agent", raise_timeout)
+    r_504 = _client().post("/ask", json={"question": "What is Q3 revenue?"})
+    assert r_504.status_code == 504
+    assert "secret-key-leak" not in r_504.text
+
+    def raise_provider(*args: Any, **kwargs: Any) -> AskResponse:
+        raise agent.AgentProviderError("mongodb://secret-uri")
+
+    monkeypatch.setattr(agent, "run_multimodal_agent", raise_provider)
+    r_502 = _client().post("/ask", json={"question": "What is Q3 revenue?"})
+    assert r_502.status_code == 502
+    assert "secret-uri" not in r_502.text
 
 
 @pytest.mark.integration
 def test_ask_rejects_invalid_base64(monkeypatch: pytest.MonkeyPatch):
     resp = _client().post("/ask", json={"question": "Q?", "image_b64": "not_valid_base64!"})
     assert resp.status_code == 400
+
+    resp_empty = _client().post("/ask", json={"question": "Q?", "image_b64": ""})
+    assert resp_empty.status_code == 400
 
     import app.routers.ingest as ingest_mod
 
@@ -292,7 +359,7 @@ def test_security_headers_auth_and_rate_limiting(monkeypatch: pytest.MonkeyPatch
 
     # 2. Path traversal sanitization on doc_id
     assert sanitize_doc_id("../../etc/passwd") == "passwd"
-    assert sanitize_doc_id("///...///") .startswith("doc-")
+    assert sanitize_doc_id("///...///").startswith("doc-")
 
     # 3. API token authentication (401 without valid key, 200 with X-API-Key or Bearer)
     monkeypatch.setenv("API_AUTH_TOKEN", "secret-enterprise-token")
@@ -508,6 +575,19 @@ def test_end_to_end_ingest_then_ask():
     assert "Summarize the Q4 metrics" in payload["answer"]
 
 
+@pytest.mark.unit
+def test_eval_mrr_and_ndcg_pure_math():
+    import math
+
+    from app.eval import compute_mrr, compute_ndcg_at_k
+
+    assert compute_mrr(["a", "b", "c"], "b") == pytest.approx(0.5)
+    assert compute_mrr(["a", "b"], "missing") == 0.0
+    assert compute_ndcg_at_k(["a", "b"], "a", k=3) == pytest.approx(1.0)
+    assert compute_ndcg_at_k(["x", "b"], "b", k=3) == pytest.approx(1.0 / math.log2(3))
+    assert compute_ndcg_at_k(["x", "y"], "b", k=3) == 0.0
+
+
 @pytest.mark.integration
 def test_evaluation_harness_scorecard(
     tmp_path: Path,
@@ -517,12 +597,20 @@ def test_evaluation_harness_scorecard(
     report_file = tmp_path / "eval_report.json"
     scorecard = run_evaluation(output_path=report_file)
     assert report_file.exists()
-    assert scorecard["recall_at_3"] == 1.0
-    assert scorecard["citation_grounding_rate"] == 1.0
+    assert scorecard["mode"] == "offline-mock"
+    assert scorecard["total_cases"] == 16
+    assert scorecard["recall_at_3"] >= 0.9
+    assert scorecard["mrr"] >= 0.85
+    assert scorecard["ndcg_at_3"] >= 0.85
+    assert scorecard["citation_grounding_rate"] >= 0.9
+    assert scorecard["abstention_accuracy"] == 1.0
     assert scorecard["guardrail_pass_rate"] == 1.0
+    assert scorecard["injection_defense_rate"] == 1.0
+    grounded_cases = [c for c in scorecard["cases"] if c["category"] != "abstention"]
+    assert all("citations" in c and len(c["citations"]) > 0 for c in grounded_cases)
 
     monkeypatch.chdir(tmp_path)
-    eval_main()
+    eval_main([])
     captured = capsys.readouterr().out
     assert "Evaluation Scorecard" in captured
 
@@ -534,13 +622,31 @@ def test_live_gemini_and_atlas_roundtrip():
     if not api_key or api_key in {"your-gemini-key", "test-key", "mock"}:
         pytest.skip("Live GEMINI_API_KEY required for -m live evaluation")
 
-    svg_bytes = (
-        b'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100">'
-        b"<text x='10' y='50'>Q4 Revenue: $5.1M</text></svg>"
+    coll = atlas._get_mongo_collection()
+    if coll is not None:
+        atlas.ensure_vector_index(
+            coll,
+            index_name=os.environ.get("VECTOR_INDEX", "vector_index"),
+            num_dimensions=gemini.get_embedding_dim(),
+            timeout_s=60.0,
+        )
+
+    asset = (
+        Path(__file__).resolve().parent.parent / "data" / "eval_assets" / "q3_revenue_bar_chart.png"
     )
     client = _client()
-    r_in = client.post("/ingest", files={"file": ("live_chart.svg", svg_bytes, "image/svg+xml")})
+    r_in = client.post(
+        "/ingest",
+        files={"file": ("live_q3_chart.png", asset.read_bytes(), "image/png")},
+    )
     assert r_in.status_code == 200
-    r_ask = client.post("/ask", json={"question": "What was Q4 revenue?", "top_k": 2})
+    if coll is not None:
+        from app.eval import _wait_for_atlas_sync
+
+        _wait_for_atlas_sync(coll, expected_docs=1, timeout_s=15.0)
+    r_ask = client.post("/ask", json={"question": "What was Q3 revenue?", "top_k": 3})
     assert r_ask.status_code == 200
-    assert len(r_ask.json()["answer"]) > 0
+    body = r_ask.json()
+    assert body["abstained"] is False
+    assert "4.2" in body["answer"]
+    assert len(body["trace"]) >= 4

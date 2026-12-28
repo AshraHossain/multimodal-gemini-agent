@@ -1,7 +1,8 @@
 fastapi>=0.112.0
 uvicorn[standard]>=0.30.0
 google-genai>=1.0.0
-google-generativeai>=0.7.0
+langgraph>=0.2.0
+pymupdf>=1.24.0
 pymongo>=4.8.0
 pydantic>=2.8.0
 python-multipart>=0.0.9

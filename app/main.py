@@ -11,7 +11,7 @@ from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 
 from app.routers import ask, ingest
-from app.services import atlas, gemini
+from app.services import atlas, gemini, visual_store
 
 app = FastAPI(
     title="Multimodal Gemini Agent",
@@ -117,4 +117,6 @@ def readyz() -> dict[str, str]:
         "version": app.version,
         "gemini_mode": gemini_mode,
         "atlas_mode": atlas_mode,
+        "agent_engine": "langgraph",
+        "visual_store_mode": visual_store.get_visual_store_mode(),
     }
